@@ -1,0 +1,55 @@
+@import url("buttons.css");
+
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("resources/chakra-petch-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: max(4.5rem, 10svh) 0 1rem;
+  background: #211e39;
+  color: white;
+  text-align: center;
+}
+
+.splash {
+  position: fixed;
+  inset: -4vmax;
+  z-index: -1;
+  background: url("resources/splash.webp") center / cover;
+  filter: blur(max(9px, .85vmax)) brightness(.78);
+  transition: transform 400ms ease-out;
+}
+
+body > a.home {
+  position: absolute;
+  top: max(.6rem, 1.4svh);
+  left: max(.75rem, 2vw);
+}
+
+h1, p { margin: 0; }
+
+h1 img {
+  display: block;
+  width: min(85vw, 69svh, 52rem);
+  height: auto;
+}
+
+p {
+  font: 500 clamp(1.15rem, min(6vw, 5svh), 3.75rem)/1.35 "Chakra Petch", sans-serif;
+  text-shadow: 0 .06em .4em #160d2aa6;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: clamp(.5rem, 1vw, 1.5rem);
+  margin-top: clamp(.75rem, 2.5svh, 2rem);
+}

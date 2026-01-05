@@ -1,0 +1,37 @@
+/* Shared icon buttons across the studio and game pages. */
+:root { --icon-size: clamp(30px, 3vw, 60px); }
+
+:where(header a, nav a, .home, button) {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: white;
+  opacity: .78;
+  cursor: pointer;
+}
+
+nav img, .home svg { width: var(--icon-size); }
+nav img { filter: brightness(0) invert(1); }
+
+:is(header a, nav a, .home, button):is(:hover, :focus-visible) {
+  opacity: 1;
+}
+
+:is(header a, nav a, .home, button):focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(header a, nav a, .home, button) {
+    transition: opacity .18s, transform .18s;
+  }
+
+  :is(header a, nav a, .home, button):is(:hover, :focus-visible) {
+    transform: translateY(-3px);
+  }
+}

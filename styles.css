@@ -1,0 +1,188 @@
+@import url("buttons.css");
+
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("resources/patrick-hand-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("resources/chakra-petch-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none; }
+img, video { display: block; }
+:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+
+body {
+  --logo-width: clamp(4rem, 8vw, 10rem);
+  position: relative;
+  min-height: 100svh;
+  margin: 0;
+  background: #2b2546;
+  color: white;
+  font: 500 clamp(1rem, 1.44vw, 3.75rem)/1.35 "Chakra Petch", sans-serif;
+}
+
+.splash {
+  position: fixed;
+  inset: -3.6vmax;
+  z-index: -1;
+  background: url("resources/splash.webp") center / cover;
+  filter: blur(max(8px, .62vmax));
+  transition: transform 400ms ease-out;
+}
+
+header { position: absolute; top: max(.6rem, 1.4svh); left: max(.75rem, 2vw); }
+header a { width: fit-content; }
+header img { width: var(--logo-width); height: auto; }
+
+main {
+  display: grid;
+  grid-template-columns: 47.7vw 38vw;
+  gap: 6.4vw;
+  align-items: center;
+  min-height: 100svh;
+  padding: 5vw 2.3vw;
+}
+
+h1 {
+  margin: 0;
+  font: 400 max(2rem, 3vw)/1 "Patrick Hand", cursive;
+  -webkit-text-stroke: .035em;
+}
+
+h1 img {
+  width: 34vw;
+  height: auto;
+  margin: 2vw 0 1.1vw -1vw;
+  filter: drop-shadow(.45vw .7vw .45vw #0007);
+}
+
+p {
+  margin: 0;
+  background: rgb(0 0 0 / 52%);
+  padding: .6em .82em .75em;
+  border-radius: 1.15em;
+}
+
+nav {
+  display: flex;
+  gap: clamp(.5rem, 1vw, 1.5rem);
+  margin: .72em 0 0 .75em;
+}
+
+.socials {
+  position: absolute;
+  right: max(.75rem, 2vw);
+  /* Match the SVG inset, accounting for padding on small touch targets. */
+  --icon-inset: max(0px, (44px - var(--icon-size)) / 2);
+  top: calc(max(.6rem, 1.4svh) + var(--logo-width) / 12 - var(--icon-inset));
+  margin: 0;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.1vw;
+  touch-action: pan-y pinch-zoom;
+}
+
+.screen {
+  grid-column: 2;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+
+.screen > * { width: 100%; height: 100%; object-fit: contain; }
+
+button { width: max(44px, var(--icon-size)); aspect-ratio: 1; }
+
+button[data-step]::before {
+  content: "";
+  width: calc(var(--icon-size) * .5);
+  height: var(--icon-size);
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transform: translateX(12%);
+}
+
+button[data-step="-1"]::before { transform: rotate(180deg) translateX(12%); }
+
+@media (max-width: 900px), (orientation: portrait) {
+  header { position: static; padding: .6rem .75rem 0; }
+  main {
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+    max-width: 44rem;
+    margin: auto;
+    padding: 0 5vw 2rem;
+    gap: 1rem;
+  }
+  h1 img { width: min(85%, 25rem); margin: .7rem auto; }
+  nav { justify-content: center; margin-left: 0; }
+  p { background: rgb(0 0 0 / 65%); }
+  .gallery { width: 100%; gap: .6rem; }
+}
+
+@media (max-width: 560px) {
+  .screen { grid-area: 1 / 1 / 2 / -1; }
+  .gallery { grid-template-columns: 1fr 1fr; gap: .8rem 1.5rem; }
+  button[data-step] { grid-row: 2; }
+  button:first-child { justify-self: end; }
+}
+
+/* The same gallery and playing video move into the modal. */
+.screen[role="button"] { cursor: zoom-in; }
+html:has(dialog[open]) { overflow: hidden; }
+
+dialog {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+dialog::backdrop { background: rgb(8 6 18 / 91%); }
+dialog[open] { display: grid; place-items: center; }
+dialog .gallery { width: 97%; }
+dialog .screen { aspect-ratio: auto; }
+dialog .screen > * {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: 90dvh;
+  margin: auto;
+}
+
+.close {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  z-index: 1;
+  font: 400 calc(var(--icon-size) * 1.45)/1 Arial, sans-serif;
+}
+
+@media (max-width: 560px) and (orientation: portrait) {
+  dialog .screen > * { max-height: calc(100dvh - 9rem); }
+}
+
+@media (max-width: 560px) and (orientation: landscape) {
+  dialog .gallery { grid-template-columns: auto minmax(0, 1fr) auto; gap: .4rem; }
+  dialog .screen { grid-area: 1 / 2; }
+  dialog button[data-step] { grid-row: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash { transition: none; }
+}

@@ -1,0 +1,9 @@
+---
+---
+{% assign slides = "" | split: "," %}
+{% for file in site.static_files %}
+  {% if file.path contains "/CatMecha-Slideshow/" %}
+    {% assign slides = slides | push: file.name %}
+  {% endif %}
+{% endfor %}
+{{ slides | jsonify }}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="130 60 600 420" fill="#ffffff"><title>Liftrail Games</title>
+<g id="Liftrail"><path id="L" fill-rule="evenodd" d="M180 208 Q180 180 204 180 Q229 180 230 208 C232 251 227 332 233 377 Q285 378 348 377 C401 376 401 430 348 430 H220 Q180 430 180 387 C180 329 178 252 180 208Z"/>
+<path id="i" fill-rule="evenodd" d="M279 276 Q279 208 310 208 Q341 208 341 276 Q341 337 310 337 Q279 337 279 276Z"/>
+<path id="T" fill-rule="evenodd" d="M239 138 C239 110 267 110 294 110 C374 110 516 110 587 110 C634 110 634 166 587 166 Q524 166 461 166 C460 213 466 259 464 297 C462 350 398 350 396 297 L399 166 C313 166 239 172 239 138Z"/>
+<path id="i-second" fill-rule="evenodd" transform="translate(860 0) scale(-1 1)" d="M279 276 Q279 208 310 208 Q341 208 341 276 Q341 337 310 337 Q279 337 279 276Z"/>
+<path id="L-final" fill-rule="evenodd" transform="translate(860 0) scale(-1 1)" d="M180 208 Q180 180 204 180 Q229 180 230 208 C232 251 227 332 233 377 Q285 378 348 377 C401 376 401 430 348 430 H220 Q180 430 180 387 C180 329 178 252 180 208Z"/></g></svg>
